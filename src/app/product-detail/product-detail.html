@@ -1,0 +1,23 @@
+<a href="/products" class="btn btn-primary mb-4">Back to Products</a>
+@if(product() && !productsService.products.isLoading()) {
+<div class="card lg:card-side bg-base-100 shadow-xl max-w-lg mx-auto">
+  <figure>
+    <img [src]="product()?.image" [alt]="product()?.name" />
+  </figure>
+  <div class="card-body">
+    <h2 class="card-title">{{ product()?.name }}</h2>
+    <p>{{ product()?.description }}</p>
+    <p class="text-lg font-bold">Price: ${{ product()?.price?.toFixed(2) }}</p>
+    <div class="flex justify-end mt-4">
+      <span class="badge badge-secondary h-auto text-center"
+        >Category: {{ product()?.category }}</span
+      >
+    </div>
+    <div class="card-actions justify-end">
+      <button class="btn btn-primary">Add to cart</button>
+    </div>
+  </div>
+</div>
+} @else {
+<app-loading-indicator />
+}
